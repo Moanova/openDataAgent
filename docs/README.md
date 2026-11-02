@@ -7,6 +7,10 @@
 - Télécharger les fichiers bruts pour les ressources non indexées.
 - Consigner les sources inaccessibles dans un registre.
 
+![Licence: MIT](https://img.shields.io/badge/Licence-MIT-yellow.svg)
+![Status: In development](https://img.shields.io/badge/Statut-En%20développement-orange)
+![Python: 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg?logo=python)
+
 ---
 
 ## 📁 Structure du projet
