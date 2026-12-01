@@ -1251,3 +1251,30 @@ Constat du concepteur : après téléchargement d'un ZIP dans `data/raw/<id_exec
 
 ### **Blocages**
 - Aucun. Séance close.
+
+
+---
+
+## **Séance du 01/12/2026 — Mise à jour de l'environnement : licence AGPL-3.0, environnement uv, CI PR dev→main**
+
+### **Contexte**
+- Demande du concepteur (séance minimale) : 1/ passer de la licence MIT à AGPL-3.0 (fichiers LICENSE + NOTICE, README à jour) ; 2/ ajouter `uv.lock` et `.python-version` (environnement de référence Python 3.14, le README indiquait 3.10+) ; 3/ workflow CI pour les pull requests de `dev` vers `main` ; README et AGENTS.md à aligner.
+
+### **Actions réalisées**
+1. **Licence AGPL-3.0** : création de `LICENSE` (texte canonique AGPL-3.0, source SPDX license-list-data) et de `NOTICE` (copyright Moanova) ; `docs/README.md` mis à jour (badge, section Licence avec liens vers LICENSE/NOTICE).
+2. **Environnement uv** : création de `pyproject.toml` (métadonnées, `requires-python = ">=3.10"`, dépendances migrées depuis `requirements.txt`, groupe `dev` incluant pyflakes), de `.python-version` (`3.14`) et de `uv.lock` généré par `uv lock` (résolution sous CPython 3.14.5, 65 paquets). `requirements.txt` supprimé (remplacé par `pyproject.toml` + `uv.lock`, conformément à AGENTS.md « ne jamais recréer de requirements*.txt »).
+3. **CI** : création de `.github/workflows/ci.yml` conforme à AGENTS.md — déclenchement unique sur `pull_request` vers `main` (types `opened`/`synchronize`/`reopened`), étapes `uv venv` + `uv sync --no-install-project --locked`, libs système Qt (apt), `compileall -q src`, `pyflakes src`, `QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest tests/ -q`.
+4. **README** (`docs/README.md`) : arborescence à jour (pyproject.toml, uv.lock, .python-version, LICENSE, NOTICE, .github/workflows/ci.yml, .venv/), section Installation réécrite en procédure uv (prérequis Python 3.10+ avec environnement de référence épinglé à 3.14).
+5. **AGENTS.md** : vérifié, aucune modification nécessaire — toutes ses références (`.python-version` 3.14, `uv.lock` commité, `pyproject.toml`, `ci.yml` PR dev→main, procédure d'installation uv du README) sont désormais satisfaites.
+
+### **Vérifications**
+- `uv venv` + `uv sync --no-install-project --locked` : OK (CPython 3.14.5).
+- `uv lock --check` : OK. `compileall -q src` : OK. YAML de `ci.yml` parsé : OK.
+- Tests : **506 passed, 1 failed** (`tests/unit/test_cli.py::test_ti22_cli_nettoyer_simulation_puis_reel`) — échec **préexistant** (reproduit sur HEAD sans les modifications de la séance).
+- `pyflakes src` : **10 warnings préexistants** (imports/variables inutilisés dans `src/`), non causés par la séance — consignés dans BLOCKERS.md car la CI (pyflakes) échouera dessus.
+
+### **État en fin de séance**
+- 3 demandes traitées ; commit local effectué sur `dev` (push/PR non demandés).
+
+### **Blocages**
+- Voir `BLOCKERS.md` : pyflakes `src/` non clean (10 warnings) et 1 test en échec, tous deux préexistants à la séance.

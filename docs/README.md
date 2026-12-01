@@ -7,7 +7,7 @@
 - Télécharger les fichiers bruts pour les ressources non indexées.
 - Consigner les sources inaccessibles dans un registre.
 
-![Licence: MIT](https://img.shields.io/badge/Licence-MIT-yellow.svg)
+![Licence: AGPL-3.0](https://img.shields.io/badge/Licence-AGPL--3.0-blue.svg)
 ![Status: In development](https://img.shields.io/badge/Statut-En%20développement-orange)
 ![Python: 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg?logo=python)
 
@@ -20,8 +20,15 @@ openDataAgent/
 ├── config/
 │   ├── politique_licences.json  # Politique de licences paramétrée (T7.5)
 │   └── prompt_systeme.txt       # Prompt système de l'agent (externalisé du code)
-├── requirements.txt             # Dépendances Python
-├── venv/                        # Environnement virtuel (ignoré par Git)
+├── pyproject.toml               # Métadonnées et dépendances du projet
+├── uv.lock                      # Dépendances verrouillées (commité)
+├── .python-version              # Version Python de référence (3.14)
+├── LICENSE                      # Licence AGPL-3.0
+├── NOTICE                       # Mention de copyright
+├── .github/
+│   └── workflows/
+│       └── ci.yml               # CI (pull requests dev → main)
+├── .venv/                       # Environnement virtuel uv (ignoré par Git)
 │
 ├── docs/                        # Documentation globale
 │   ├── README.md                # Présentation du projet (ce fichier)
@@ -68,7 +75,8 @@ openDataAgent/
 
 ## 🚀 Installation
 ### Prérequis
-- Python 3.9+
+- Python 3.10+ — l'environnement de référence est épinglé à la version **3.14** via le fichier `.python-version` (uv sélectionne automatiquement cet interpréteur).
+- [uv](https://docs.astral.sh/uv/) : gestionnaire d'environnement virtuel et de dépendances.
 - Un compte Mistral (pour les agents)
 
 ### Étapes
@@ -78,24 +86,14 @@ openDataAgent/
    cd openDataAgent
    ```
 
-2. **Créer et activer un environnement virtuel** :
-   - **Windows** :
-     ```bash
-     python -m venv venv
-     .\venv\Scripts\activate
-     ```
-   - **macOS/Linux** :
-     ```bash
-     python -m venv venv
-     source venv/bin/activate
-     ```
-
-3. **Installer les dépendances** :
+2. **Créer l'environnement virtuel et installer les dépendances verrouillées** :
    ```bash
-   pip install -r requirements.txt
+   uv venv                        # crée .venv/ avec l'interpréteur épinglé dans .python-version (3.14)
+   uv sync --no-install-project   # installe les dépendances verrouillées dans uv.lock
    ```
+   L'application se lance ensuite avec `.venv/bin/python src/main.py` (Windows : `.venv\Scripts\python.exe src/main.py`), ou avec `python src/main.py` si le venv est activé (`source .venv/bin/activate` sous macOS/Linux, `.\.venv\Scripts\activate` sous Windows).
 
-4. **Configurer les variables d'environnement** :
+3. **Configurer les variables d'environnement** :
    - Copier `.env.example` en `.env` et remplir les valeurs nécessaires.
      ```ini
      DATA_GOUV_API_URL=https://www.data.gouv.fr/api/1
@@ -370,4 +368,4 @@ Le suivi des tâches est disponible dans [`docs/projet/kanban.md`](projet/kanban
 ---
 
 ## 📄 Licence
-Ce projet est sous licence **MIT**.
+Ce projet est sous licence **GNU Affero General Public License v3.0 (AGPL-3.0)** — voir [LICENSE](../LICENSE) pour le texte complet et [NOTICE](../NOTICE) pour la mention de copyright.
